@@ -194,7 +194,6 @@ pub fn even_squares(n: u32) -> Vec<u32> {
 // .collect(): Sammelt alle Ergebnisse in einem Vec<u32>
 // Vec<u32> => Vec steht für Liste, Liste an Zahlen
 
-
 // additional
 pub fn min_by_key<T, K: Ord>(items: &[T], key: impl Fn(&T) -> K) -> Option<&T> {
     items.iter().min_by_key(|item| key(item))

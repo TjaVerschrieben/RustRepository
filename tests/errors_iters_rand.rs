@@ -13,6 +13,6 @@ fn parse_and_iterators() {
 fn random_is_in_range() {
     for _ in 0..100 {
         let r = roll_dice(6);
-        assert!(1 <= r && r <= 6);
+        assert!((1..=6).contains(&r));
     }
 }
