@@ -161,8 +161,12 @@ pub fn furthest_from_origin<T: Plottable>(items: &[T]) -> Option<&T> {
 pub fn parse_port(s: &str) -> Result<u16, String> {
     // TODO: parse string into u16; map errors into a friendly String
     // hint: use s.parse::<u16>()
-    todo!()
+    s.parse::<u16>().map_err(|_| "Ungültiger Port".to_string())
 }
+
+// u16 = vorzeichenlose Ganzzahl zwischen 0-65.535
+// Result<u16, String> => entweder Zahl (passt) oder Fehlermeldung
+// |_| => Fehlermeldung wird ignoriert
 
 // ---------- 6. ITERATORS & CLOSURES ----------
 
