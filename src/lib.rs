@@ -117,6 +117,8 @@ pub trait Plottable {
     fn y(&self) -> f64;
 }
 
+// trait wie Interface -> jeder Typ, der Plottable implementiert, muss die zwei Methoden haben
+
 impl Plottable for Point {
     fn x(&self) -> f64 {
         self.x
@@ -135,13 +137,24 @@ impl Plottable for (f64, f64) {
     }
 }
 
+// Tupel = sammlung von mehreren werten die in einer Variable gespeichert werden (bsp: let person = ("Julia", 18, 1.70);)
+
 // Return a reference to the item farthest from the origin.
 // Note the explicit lifetime tying the returned reference to the input slice.
 
 pub fn furthest_from_origin<T: Plottable>(items: &[T]) -> Option<&T> {
     // TODO: iterate, compute squared distance, track max, return reference
-    todo!()
+    items.iter().max_by(|a, b| {
+        let dist_a = a.x() * a.x() + a.y() * a.y();
+        let dist_b = b.x() * b.x() + b.y() * b.y();
+
+        dist_a.total_cmp(&dist_b)
+    })
 }
+
+// funktion akzeptiert jeden Datentyp der das interface Plottable implementiert
+// max_by = Sucht das Element mit dem größten Vergleichswert
+// dist_a.total_cmp(&dist_b) = vergleicht und entscheider welcher weiter entfernt ist
 
 // ---------- 5. ERRORS & OPTION/RESULT ----------
 
