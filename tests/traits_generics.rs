@@ -15,3 +15,22 @@ fn furthest_generic() {
     let res2 = furthest_from_origin(&tuples).unwrap();
     assert_eq!(*res2, (3.0, 4.0));
 }
+
+// additional
+#[test]
+fn min_by_key_works() {
+    let numbers = [8, 3, 10, 1, 5];
+
+    let smallest = min_by_key(&numbers, |n| *n);
+
+    assert_eq!(smallest, Some(&1));
+}
+
+#[test]
+fn min_by_key_empty_list() {
+    let numbers: [i32; 0] = [];
+
+    let smallest = min_by_key(&numbers, |n| *n);
+
+    assert_eq!(smallest, None);
+}
