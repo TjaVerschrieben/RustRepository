@@ -59,16 +59,32 @@ pub struct Point {
     pub y: f64,
 }
 
+// derive sagt für Point zu Rust, dass es bestimmte Funktionen automatisch für Struktur erzeugen soll
+// debug zur fehlersuche
+// partialEq erlaubt vergleiche
+
+// struct erstellt Datentyp Point, wie Bauplan für Objekte (Klasse mit Attributen)
+// f64 -> mit nachkommastellen (wie double, 64-Bit)
+
 impl Point {
     pub fn distance_to(&self, other: &Point) -> f64 {
         // TODO: Euclidean distance
-        todo!()
+        let dx = self.x - other.x;
+        let dy = self.y - other.y;
+
+        (dx * dx + dy * dy).sqrt()
+        // Satz des Pythagoras
     }
 
     pub fn origin() -> Self {
         Self { x: 0.0, y: 0.0 }
     }
+
+    // origin erstellt den Ursprung 0,0 und gibt ihn zurück
 }
+
+// impl sind die Methoden zur Klasse Point
+// &self weil bei distance_to braucht man das eigene + andere Objekt
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum Shape {
@@ -79,9 +95,20 @@ pub enum Shape {
 impl Shape {
     pub fn area(&self) -> f64 {
         // TODO: match on self, compute area
-        todo!()
+        match self {
+            Shape::Circle { radius, .. } => std::f64::consts::PI * radius * radius,
+            Shape::Rect { w, h, .. } => w * h,
+        }
+
+        // match self => schaut welche Form in self gespeichert wird
+        // Wenn shape ist Circle, hole radius, berechne Fläche
+        // Wenn shape ist Rect, hole w und h, berechne Fläche
+        // std::f64::consts::PI ist Pi
     }
 }
+
+// struct = Ein Typ mit festen Feldern.
+// enum = Ein Typ mit mehreren möglichen Varianten (Circle, Rect)
 
 // ---------- 4. TRAITS & GENERICS ----------
 
