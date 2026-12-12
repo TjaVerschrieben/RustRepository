@@ -3,17 +3,26 @@
 
 pub fn greet(name: &str) -> String {
     // TODO: return "Hello, <name>!"
-    todo!()
+    format!("Hello, {}!", name)
+
+    // letzte Zeile ohne Semikolon automatisch der Rückgabewert
+    // format erstellt formatierten String
+    // {} -> zum einsetzen der name Variable
+    // fn steht für methode
+    // &str = nur lesen nicht verändern
 }
 
 pub fn sum(nums: &[i32]) -> i32 {
     // TODO: sum all elements using an iterator
-    todo!()
+    nums.iter().sum()
+
+    // .iter() geht alle Elemente durch
+    // -> i32 bedeutet Ganzzahl (32-Bit)
 }
 
 pub fn flip(b: bool) -> bool {
     // TODO: return the opposite boolean
-    todo!()
+    !b
 }
 
 
