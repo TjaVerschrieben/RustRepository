@@ -1,3 +1,5 @@
+use std::fmt;
+
 // ---------- 1. BASICS ----------
 
 pub fn greet(name: &str) -> String {
@@ -90,6 +92,7 @@ impl Point {
 pub enum Shape {
     Circle { center: Point, radius: f64 },
     Rect { top_left: Point, w: f64, h: f64 },
+    Triangle { a: Point, b: Point, c: Point },
 }
 
 impl Shape {
@@ -98,12 +101,22 @@ impl Shape {
         match self {
             Shape::Circle { radius, .. } => std::f64::consts::PI * radius * radius,
             Shape::Rect { w, h, .. } => w * h,
+            Shape::Triangle { a, b, c } => {
+                ((a.x * (b.y - c.y) + b.x * (c.y - a.y) + c.x * (a.y - b.y)).abs()) / 2.0
+            }
         }
 
         // match self => schaut welche Form in self gespeichert wird
         // Wenn shape ist Circle, hole radius, berechne Fläche
         // Wenn shape ist Rect, hole w und h, berechne Fläche
         // std::f64::consts::PI ist Pi
+    }
+}
+
+// additional
+impl fmt::Display for Point {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(f, "({}, {})", self.x, self.y)
     }
 }
 
@@ -181,6 +194,11 @@ pub fn even_squares(n: u32) -> Vec<u32> {
 // .collect(): Sammelt alle Ergebnisse in einem Vec<u32>
 // Vec<u32> => Vec steht für Liste, Liste an Zahlen
 
+
+// additional
+pub fn min_by_key<T, K: Ord>(items: &[T], key: impl Fn(&T) -> K) -> Option<&T> {
+    items.iter().min_by_key(|item| key(item))
+}
 // ---------- 7. USING A CRATE (rand) ----------
 
 pub fn roll_dice(sides: u8) -> u8 {
