@@ -1,4 +1,3 @@
-
 use rust_bootcamp_part1::*;
 
 #[test]

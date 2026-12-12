@@ -1,5 +1,4 @@
-
- // ---------- 1. BASICS ----------
+// ---------- 1. BASICS ----------
 
 pub fn greet(name: &str) -> String {
     // TODO: return "Hello, <name>!"
@@ -25,25 +24,32 @@ pub fn flip(b: bool) -> bool {
     !b
 }
 
-
 // ---------- 2. OWNERSHIP & BORROWING ----------
 
 pub fn take_ownership(s: String) -> usize {
     // TODO: return the length of s (taking ownership)
     // hint: no borrowing here; s moves in
-    todo!()
+    s.len()
+
+    // usize = vorzeichenlose Ganzzahl (positiv)
 }
 
 pub fn borrow_first_char(s: &str) -> Option<char> {
     // TODO: return the first char without taking ownership
-    todo!()
+    s.chars().next()
+
+    // chars() macht iterator über String
+    // next() nimmt den ersten char
+    // Option returned entweder Some oder None, Some heisst ein Wert is vorhanden
 }
 
 pub fn push_exclamation(s: &mut String) {
     // TODO: mutate s by appending a single '!' character
-    todo!()
-}
+    s.push('!');
 
+    // push ist wie append
+    // &mut ist ausgeborgt aber erlaubt zu verändern
+}
 
 // ---------- 3. STRUCTS, ENUMS, METHODS ----------
 
@@ -77,7 +83,6 @@ impl Shape {
     }
 }
 
-
 // ---------- 4. TRAITS & GENERICS ----------
 
 pub trait Plottable {
@@ -86,13 +91,21 @@ pub trait Plottable {
 }
 
 impl Plottable for Point {
-    fn x(&self) -> f64 { self.x }
-    fn y(&self) -> f64 { self.y }
+    fn x(&self) -> f64 {
+        self.x
+    }
+    fn y(&self) -> f64 {
+        self.y
+    }
 }
 
 impl Plottable for (f64, f64) {
-    fn x(&self) -> f64 { self.0 }
-    fn y(&self) -> f64 { self.1 }
+    fn x(&self) -> f64 {
+        self.0
+    }
+    fn y(&self) -> f64 {
+        self.1
+    }
 }
 
 // Return a reference to the item farthest from the origin.
@@ -103,7 +116,6 @@ pub fn furthest_from_origin<T: Plottable>(items: &[T]) -> Option<&T> {
     todo!()
 }
 
-
 // ---------- 5. ERRORS & OPTION/RESULT ----------
 
 pub fn parse_port(s: &str) -> Result<u16, String> {
@@ -112,7 +124,6 @@ pub fn parse_port(s: &str) -> Result<u16, String> {
     todo!()
 }
 
-
 // ---------- 6. ITERATORS & CLOSURES ----------
 
 pub fn even_squares(n: u32) -> Vec<u32> {
@@ -120,7 +131,6 @@ pub fn even_squares(n: u32) -> Vec<u32> {
     // hint: (0..=n).filter(...).map(...).collect()
     todo!()
 }
-
 
 // ---------- 7. USING A CRATE (rand) ----------
 
