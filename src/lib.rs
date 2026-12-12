@@ -186,5 +186,13 @@ pub fn even_squares(n: u32) -> Vec<u32> {
 pub fn roll_dice(sides: u8) -> u8 {
     // TODO: return a value in 1..=sides using rand::Rng
     // note: assume sides >= 1
-    todo!()
+    use rand::Rng;
+
+    let mut rng = rand::thread_rng();
+    rng.gen_range(1..=sides)
 }
+
+// use rand::Rng; importiert die random funkionen
+// thread_rng() erstellt zufallsgenerator
+// gen_range(1..=sides) erstellt zufällige zahl zwischen 1 und sides (inkl)
+// .. und ..= stehen für bereiche, mit = ist letzte Zahl inkludiert

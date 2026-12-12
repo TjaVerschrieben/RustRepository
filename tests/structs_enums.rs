@@ -21,3 +21,5 @@ fn structs_enums_methods() {
     assert!((c.area() - (pi * 4.0)).abs() < 1e-9);
     assert!((r.area() - 12.0).abs() < 1e-9);
 }
+
+
