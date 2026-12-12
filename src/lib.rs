@@ -173,8 +173,13 @@ pub fn parse_port(s: &str) -> Result<u16, String> {
 pub fn even_squares(n: u32) -> Vec<u32> {
     // TODO: all even numbers from 0..=n, squared, collected to Vec
     // hint: (0..=n).filter(...).map(...).collect()
-    todo!()
+    (0..=n).filter(|x| x % 2 == 0).map(|x| x * x).collect()
 }
+
+// .filter(|x| x % 2 == 0): Behält nur gerade Zahlen
+// .map(|x| x * x): Quadriert jede Zahl
+// .collect(): Sammelt alle Ergebnisse in einem Vec<u32>
+// Vec<u32> => Vec steht für Liste, Liste an Zahlen
 
 // ---------- 7. USING A CRATE (rand) ----------
 
